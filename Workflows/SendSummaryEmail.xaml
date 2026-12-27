@@ -1,0 +1,115 @@
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="SendSummaryEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Results" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Send Summary Email">
+<Sequence.Variables>
+<Variable x:TypeArguments="x:String" Name="summaryText" />
+<Variable x:TypeArguments="x:String" Name="senderEmail" />
+<Variable x:TypeArguments="ss:SecureString" Name="senderPassword" />
+<Variable x:TypeArguments="x:Int32" Name="failedCount" />
+<Variable x:TypeArguments="x:Int32" Name="notProcessedCount" />
+</Sequence.Variables>
+<Assign DisplayName="Count failed requests"><Assign.To><OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[in_dt_Results.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString.StartsWith(&quot;Failed&quot;))]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Count unprocessed requests"><Assign.To><OutArgument x:TypeArguments="x:Int32">[notProcessedCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[in_dt_Results.AsEnumerable().Count(Function(r) String.IsNullOrEmpty(r(&quot;Status&quot;).ToString))]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Build summary text"><Assign.To><OutArgument x:TypeArguments="x:String">[summaryText]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[in_dt_Results.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString.StartsWith(&quot;Approved&quot;)) &amp; &quot; Approved · &quot; &amp; in_dt_Results.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString.StartsWith(&quot;Rejected&quot;)) &amp; &quot; Rejected · &quot; &amp; in_dt_Results.AsEnumerable().Count(Function(r) r(&quot;Status&quot;).ToString.StartsWith(&quot;Needs fixing&quot;)) &amp; &quot; Needs fixing&quot; &amp; If(failedCount &gt; 0, &quot; · &quot; &amp; failedCount.ToString &amp; &quot; Failed&quot;, &quot;&quot;) &amp; If(notProcessedCount &gt; 0, &quot; · &quot; &amp; notProcessedCount.ToString &amp; &quot; Not processed&quot;, &quot;&quot;)]</InArgument></Assign.Value></Assign>
+<ui:LogMessage DisplayName="Log summary" Level="Info" Message="[&quot;Summary: &quot; &amp; summaryText]" />
+<ui:GetRobotCredential DisplayName="Get email credential" AssetName="[in_Config(&quot;EmailCredentialAsset&quot;).ToString]" Username="[senderEmail]" Password="[senderPassword]" />
+<ui:SendMail DisplayName="Send summary email" SecureConnection="Auto" Server="[in_Config(&quot;SmtpServer&quot;).ToString]" Port="[CInt(in_Config(&quot;SmtpPort&quot;))]" Email="[senderEmail]" From="[senderEmail]" SecurePassword="[senderPassword]" To="[in_Config(&quot;ManagerEmail&quot;).ToString]" Subject="[in_Config(&quot;EmailSubject&quot;).ToString]" Body="[&quot;Leave requests summary: &quot; &amp; summaryText &amp; Environment.NewLine &amp; &quot;The results workbook is attached.&quot;]">
+<ui:SendMail.Files><InArgument x:TypeArguments="x:String">[in_Config(&quot;OutputFilePath&quot;).ToString]</InArgument></ui:SendMail.Files>
+</ui:SendMail>
+<ui:LogMessage DisplayName="Log email sent" Level="Info" Message="[&quot;Summary email sent to &quot; &amp; in_Config(&quot;ManagerEmail&quot;).ToString]" />
+</Sequence>
+</Activity>
